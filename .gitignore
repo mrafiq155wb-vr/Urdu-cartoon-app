@@ -9,3 +9,6 @@ __pycache__/
 .env
 audio/
 frames/
+app.py.*
+app_backup.py
+list.txt

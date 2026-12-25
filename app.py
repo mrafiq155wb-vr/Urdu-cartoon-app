@@ -21,7 +21,7 @@ video {width:95%;border-radius:12px}
 </style>
 </head>
 <body>
-<h1>🐰 Bunny-Deer Cartoon Studio</h1>
+<h1><span class="bunny" style="display:inline-block">🐰</span> Bunny-Deer Cartoon Studio</h1>
 <h2>اپنی اردو کہانی لکھیں</h2>
 <p>ہر کردار کا مکالمہ الگ لائن میں لکھیں:</p>
 <p>Bunny-Deer: السلام علیکم دوستو!</p>
@@ -44,6 +44,18 @@ Bunny-Deer: ایسا مت کرو!"></textarea>
 <button>ویڈیو محفوظ کریں</button>
 </a>
 {% endif %}
+<script src="/static/anime.min.js"></script>
+<script>
+// Anime.js halki animation: title fade-slide, text stagger, bunny bounce, button hover
+anime({targets:"h1",opacity:[0,1],translateY:[-24,0],duration:900,easing:"easeOutQuad"});
+anime({targets:"h2,p,textarea",opacity:[0,1],translateY:[16,0],delay:anime.stagger(90,{start:250}),duration:700,easing:"easeOutQuad"});
+anime({targets:".bunny",translateY:[0,-12],duration:650,direction:"alternate",loop:true,easing:"easeInOutSine"});
+document.querySelectorAll("button").forEach(function(b){
+  b.addEventListener("mouseenter",function(){anime({targets:b,scale:1.06,duration:220,easing:"easeOutQuad"});});
+  b.addEventListener("mouseleave",function(){anime({targets:b,scale:1,duration:220,easing:"easeOutQuad"});});
+  b.addEventListener("mousedown",function(){anime({targets:b,scale:0.96,duration:120,easing:"easeOutQuad"});});
+});
+</script>
 </body>
 </html>
 """
